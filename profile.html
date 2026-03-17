@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexGoRide | Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="profile" class="app-shell">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>NexGoRide</h1>
+          <p>Ride Booking Platform</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="dashboard.html#book-ride">Book Ride</a>
+        <a class="nav-link" href="rides.html">My Rides</a>
+        <a class="nav-link active" href="profile.html">Profile</a>
+        <button class="nav-link logout-link" type="button" data-logout>Logout</button>
+      </nav>
+    </aside>
+
+    <div class="content-area">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Profile management</span>
+          <h2>Account details for <span data-user-name>User</span></h2>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="panel profile-panel">
+          <div class="profile-summary">
+            <div class="avatar-badge" id="profileAvatar">U</div>
+            <div>
+              <p class="eyebrow">Passenger profile</p>
+              <h3 id="profileName">User</h3>
+              <p id="profileEmail">user@example.com</p>
+            </div>
+          </div>
+
+          <form id="profileForm" class="profile-form" novalidate>
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="profileNameInput">Full name</label>
+                <input id="profileNameInput" name="name" type="text" required>
+                <small class="field-error" data-error-for="name"></small>
+              </div>
+
+              <div class="input-group">
+                <label for="profileEmailInput">Email</label>
+                <input id="profileEmailInput" name="email" type="email" required>
+                <small class="field-error" data-error-for="email"></small>
+              </div>
+            </div>
+
+            <div id="profileMessage" class="form-message" aria-live="polite"></div>
+
+            <button type="submit" class="primary-btn">
+              <span class="btn-label">Save Changes</span>
+              <span class="btn-loader" aria-hidden="true"></span>
+            </button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

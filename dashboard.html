@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexGoRide | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="dashboard" class="app-shell">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>NexGoRide</h1>
+          <p>Ride Booking Platform</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link active" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="dashboard.html#book-ride">Book Ride</a>
+        <a class="nav-link" href="rides.html">My Rides</a>
+        <a class="nav-link" href="profile.html">Profile</a>
+        <button class="nav-link logout-link" type="button" data-logout>Logout</button>
+      </nav>
+    </aside>
+
+    <div class="content-area">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Operations overview</span>
+          <h2>Welcome back, <span data-user-name>User</span></h2>
+        </div>
+        <div class="topbar-chip">
+          <span class="status-dot"></span>
+          <span>Account active</span>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="hero-banner">
+          <div>
+            <p class="eyebrow">Today’s mobility snapshot</p>
+            <h3>Fast booking for every city move</h3>
+            <p>Use the quick booking panel below to schedule a new trip and monitor all ride activity from one dashboard.</p>
+          </div>
+          <div class="hero-pattern"></div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <span>Total Rides</span>
+            <strong id="totalRidesCard">0</strong>
+            <p>All demo and newly created bookings</p>
+          </article>
+          <article class="stat-card">
+            <span>Completed Rides</span>
+            <strong id="completedRidesCard">0</strong>
+            <p>Trips marked completed in ride history</p>
+          </article>
+          <article class="stat-card">
+            <span>Active Bookings</span>
+            <strong id="activeBookingsCard">0</strong>
+            <p>Upcoming and in-progress bookings</p>
+          </article>
+        </section>
+
+        <section id="book-ride" class="panel-grid">
+          <article class="panel booking-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">Book Ride</span>
+                <h3>Schedule your next trip</h3>
+              </div>
+            </div>
+
+            <form id="bookingForm" class="booking-form" novalidate>
+              <div class="form-grid">
+                <div class="input-group">
+                  <label for="pickupLocation">Pickup location</label>
+                  <input id="pickupLocation" name="pickup" type="text" placeholder="Airport Terminal 2" required>
+                  <small class="field-error" data-error-for="pickup"></small>
+                </div>
+
+                <div class="input-group">
+                  <label for="dropLocation">Drop location</label>
+                  <input id="dropLocation" name="drop" type="text" placeholder="Downtown Tech Park" required>
+                  <small class="field-error" data-error-for="drop"></small>
+                </div>
+
+                <div class="input-group">
+                  <label for="rideType">Ride type</label>
+                  <select id="rideType" name="type" required>
+                    <option value="">Select ride type</option>
+                    <option value="Bike">Bike</option>
+                    <option value="Auto">Auto</option>
+                    <option value="Car">Car</option>
+                  </select>
+                  <small class="field-error" data-error-for="type"></small>
+                </div>
+
+                <div class="input-group">
+                  <label for="rideDateTime">Date &amp; time</label>
+                  <input id="rideDateTime" name="datetime" type="datetime-local" required>
+                  <small class="field-error" data-error-for="datetime"></small>
+                </div>
+              </div>
+
+              <div id="bookingMessage" class="form-message" aria-live="polite"></div>
+
+              <button type="submit" class="primary-btn">
+                <span class="btn-label">Confirm Booking</span>
+                <span class="btn-loader" aria-hidden="true"></span>
+              </button>
+            </form>
+          </article>
+
+          <article class="panel insight-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">Travel Insights</span>
+                <h3>Your latest activity</h3>
+              </div>
+            </div>
+            <div id="recentRideList" class="recent-rides"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

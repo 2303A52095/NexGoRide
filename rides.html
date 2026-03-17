@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexGoRide | My Rides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="rides" class="app-shell">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>NexGoRide</h1>
+          <p>Ride Booking Platform</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="dashboard.html#book-ride">Book Ride</a>
+        <a class="nav-link active" href="rides.html">My Rides</a>
+        <a class="nav-link" href="profile.html">Profile</a>
+        <button class="nav-link logout-link" type="button" data-logout>Logout</button>
+      </nav>
+    </aside>
+
+    <div class="content-area">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Ride history</span>
+          <h2><span data-user-name>User</span>'s trips</h2>
+        </div>
+        <div class="search-wrap">
+          <input id="rideSearch" type="search" placeholder="Search pickup, drop, type, or status">
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">My Rides</span>
+              <h3>Recent and upcoming bookings</h3>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="rides-table">
+              <thead>
+                <tr>
+                  <th>Pickup</th>
+                  <th>Drop</th>
+                  <th>Type</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ridesTableBody"></tbody>
+            </table>
+          </div>
+          <div id="ridesEmptyState" class="empty-state hidden">No rides match your search.</div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexGoRide | Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="login" class="auth-shell">
+  <main class="auth-layout">
+    <section class="auth-brand-panel">
+      <div class="brand-badge">Urban mobility, simplified</div>
+      <h1>NexGoRide</h1>
+      <p>Book city rides with a fast, premium experience designed for daily commutes and last-minute trips.</p>
+      <div class="hero-metrics">
+        <article>
+          <strong>24/7</strong>
+          <span>Ride availability</span>
+        </article>
+        <article>
+          <strong>3 min</strong>
+          <span>Average dispatch time</span>
+        </article>
+        <article>
+          <strong>4.9/5</strong>
+          <span>Passenger satisfaction</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-heading">
+          <span class="eyebrow">Welcome back</span>
+          <h2>Log in to your account</h2>
+          <p>Access bookings, manage rides, and track your travel in one place.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="input-group">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" placeholder="you@example.com" required>
+            <small class="field-error" data-error-for="email"></small>
+          </div>
+
+          <div class="input-group">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" placeholder="Enter your password" required>
+            <small class="field-error" data-error-for="password"></small>
+          </div>
+
+          <div class="auth-row">
+            <label class="checkbox">
+              <input type="checkbox" id="rememberMe" name="rememberMe">
+              <span>Remember me</span>
+            </label>
+            <span class="subtle-text">Frontend demo authentication</span>
+          </div>
+
+          <div id="loginMessage" class="form-message" aria-live="polite"></div>
+
+          <button type="submit" class="primary-btn" id="loginButton">
+            <span class="btn-label">Log In</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <p class="auth-switch">New to NexGoRide? <a href="register.html">Create an account</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
